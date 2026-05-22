@@ -1,0 +1,18 @@
+<a href="/places">Back to all places</a>
+
+<h1><%= @place.name %></h1>
+
+<h2>Entries</h2>
+
+<ul>
+  <% @place.entries.each do |entry| %>
+    <li>
+      <strong><%= entry.title %></strong>
+      <br>
+      <%= entry.occurred_on %>
+      <p><%= entry.description %></p>
+    </li>
+  <% end %>
+</ul>
+
+<a href="/entries/new?place_id=<%= @place.id %>">New Post</a>
